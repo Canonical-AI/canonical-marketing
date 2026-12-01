@@ -4,12 +4,78 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>
-            Canonic — Local-first docs for people who think before they build
+            Canonic — an open-source, local-first Markdown editor with Git
+            history
         </title>
         <meta
             name="description"
-            content="A local-first markdown editor for builders — built on Git. Version control, peer review, and an AI that asks questions instead of writing your docs for you."
+            content="Canonic is a free, open-source desktop Markdown editor. Your notes stay on your disk as plain .md files, every workspace is a Git repository, and AI is optional and off by default. macOS, Windows, and Linux."
         />
+        <link rel="canonical" href="https://canonic-ai.com/" />
+        <meta name="robots" content="index, follow, max-image-preview:large" />
+        <meta name="theme-color" content="#0c0e12" />
+
+        <!-- Open Graph -->
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Canonic" />
+        <meta property="og:url" content="https://canonic-ai.com/" />
+        <meta
+            property="og:title"
+            content="Canonic — a local-first Markdown editor with Git history"
+        />
+        <meta
+            property="og:description"
+            content="An open-source desktop editor for the Markdown files already on your disk. Commit checkpoints, browse diffs, share a read-only link. No account, no cloud, AI optional."
+        />
+        <meta
+            property="og:image"
+            content="https://canonic-ai.com/og.png"
+        />
+        <meta
+            property="og:image:alt"
+            content="Canonic — an open-source, local-first Markdown editor with Git history"
+        />
+
+        <!-- Twitter -->
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+            name="twitter:title"
+            content="Canonic — a local-first Markdown editor with Git history"
+        />
+        <meta
+            name="twitter:description"
+            content="Open-source desktop editor for Markdown files on your disk. Git history built in. No account, no cloud, AI optional."
+        />
+        <meta
+            name="twitter:image"
+            content="https://canonic-ai.com/og.png"
+        />
+
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "SoftwareApplication",
+                "name": "Canonic",
+                "applicationCategory": "WritingApplication",
+                "applicationSubCategory": "Markdown editor",
+                "operatingSystem": "macOS, Windows, Linux",
+                "description": "An open-source, local-first desktop Markdown editor with built-in Git history. Files stay on your disk; AI is optional and off by default.",
+                "url": "https://canonic-ai.com/",
+                "downloadUrl": "https://github.com/Canonical-AI/canonic/releases/latest",
+                "license": "https://opensource.org/licenses/MIT",
+                "isAccessibleForFree": true,
+                "offers": {
+                    "@type": "Offer",
+                    "price": "0",
+                    "priceCurrency": "USD"
+                },
+                "sameAs": [
+                    "https://github.com/Canonical-AI/canonic",
+                    "https://canonic-ai.com/docs/quickstart"
+                ]
+            }
+        </script>
+
         <link rel="icon" type="image/svg+xml" href="/logo.svg" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -306,7 +372,7 @@
                 display: flex;
                 align-items: center;
                 gap: 12px;
-                margin-bottom: 72px;
+                margin-bottom: 22px;
                 flex-wrap: wrap;
                 justify-content: center;
             }
@@ -358,7 +424,10 @@
                 color: var(--fg3);
                 display: flex;
                 align-items: center;
+                justify-content: center;
                 gap: 20px;
+                margin-top: 22px;
+                flex-wrap: wrap;
             }
             .hero-meta span {
                 display: flex;
@@ -1215,6 +1284,314 @@
                 .oss-inner {
                     flex-direction: column;
                 }
+                .platform-row {
+                    justify-content: center;
+                }
+                .platform-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            /* ─── PLATFORM ROW (hero) ─── */
+            .platform-row {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: center;
+                gap: 10px 18px;
+                margin-top: 18px;
+                font-family: var(--font-mono);
+                font-size: 11px;
+                color: var(--fg3);
+            }
+            .platform-row-label {
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                font-size: 10px;
+                color: var(--fg3);
+            }
+            .platform-row a {
+                color: var(--fg2);
+                border-bottom: 1px solid rgba(214, 207, 203, 0.14);
+                padding-bottom: 1px;
+                transition: color 0.15s, border-color 0.15s;
+            }
+            .platform-row a:hover {
+                color: var(--fg);
+                border-color: rgba(214, 207, 203, 0.4);
+            }
+
+            /* ─── HISTORY PANEL (hero preview) ─── */
+            .hist-commit {
+                font-family: var(--font-mono);
+                font-size: 10.5px;
+                color: var(--fg2);
+                padding: 9px 12px;
+                border-radius: 6px;
+                background: rgba(214, 207, 203, 0.03);
+                border: 1px solid var(--border-subtle);
+                line-height: 1.5;
+            }
+            .hist-commit + .hist-commit {
+                margin-top: 6px;
+            }
+            .hist-hash {
+                color: var(--accent);
+                margin-right: 6px;
+            }
+            .hist-meta {
+                display: block;
+                color: var(--fg3);
+                font-size: 9.5px;
+                margin-top: 2px;
+            }
+            .hist-diff {
+                margin-top: 14px;
+                font-family: var(--font-mono);
+                font-size: 10px;
+                line-height: 1.7;
+                border-radius: 6px;
+                border: 1px solid var(--border-subtle);
+                overflow: hidden;
+            }
+            .hist-diff div {
+                padding: 1px 10px;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            .hist-add {
+                background: rgba(74, 122, 155, 0.12);
+                color: #9ec1d8;
+            }
+            .hist-del {
+                background: rgba(192, 97, 74, 0.12);
+                color: #d8a094;
+            }
+            .hist-label {
+                font-family: var(--font-mono);
+                font-size: 9.5px;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                color: var(--fg3);
+                margin: 16px 0 8px;
+            }
+
+            /* ─── DOWNLOAD SECTION ─── */
+            .download-section {
+                padding: 96px 0 88px;
+                border-top: 1px solid var(--border-subtle);
+            }
+            .platform-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 16px;
+                margin-top: 40px;
+            }
+            .platform-card {
+                border: 1px solid var(--border);
+                border-radius: 10px;
+                padding: 22px 22px 20px;
+                background: linear-gradient(
+                    180deg,
+                    rgba(214, 207, 203, 0.03),
+                    rgba(214, 207, 203, 0.01)
+                );
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+            }
+            .platform-card-name {
+                font-size: 15px;
+                font-weight: 600;
+                letter-spacing: -0.01em;
+            }
+            .platform-card-assets {
+                font-family: var(--font-mono);
+                font-size: 11px;
+                color: var(--fg3);
+                line-height: 1.8;
+            }
+            .platform-card a {
+                margin-top: auto;
+                font-family: var(--font-mono);
+                font-size: 11px;
+                color: var(--accent);
+                border-bottom: 1px solid rgba(74, 122, 155, 0.35);
+                align-self: flex-start;
+                padding-bottom: 1px;
+            }
+            .platform-card a:hover {
+                color: #7ba7c4;
+            }
+            .install-block {
+                margin-top: 32px;
+                border: 1px solid var(--border-subtle);
+                border-radius: 10px;
+                background: rgba(0, 0, 0, 0.28);
+                padding: 18px 20px;
+            }
+            .install-block-label {
+                font-family: var(--font-mono);
+                font-size: 10px;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                color: var(--fg3);
+                margin-bottom: 10px;
+            }
+            .install-block code {
+                display: block;
+                font-family: var(--font-mono);
+                font-size: 12px;
+                color: var(--fg);
+                line-height: 1.9;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+            .install-note {
+                margin-top: 14px;
+                font-size: 12.5px;
+                color: var(--fg3);
+                line-height: 1.7;
+            }
+
+            /* ─── AI NOTE ─── */
+            .ai-note-section {
+                padding: 0 0 88px;
+            }
+            .ai-note {
+                display: grid;
+                grid-template-columns: 1.1fr 1fr;
+                gap: 48px;
+                border: 1px solid var(--border-subtle);
+                border-radius: 12px;
+                padding: 36px 40px;
+                background: linear-gradient(
+                    135deg,
+                    rgba(74, 122, 155, 0.06),
+                    rgba(214, 207, 203, 0.015)
+                );
+            }
+            .ai-note-title {
+                font-size: clamp(22px, 2.4vw, 30px);
+                font-weight: 600;
+                letter-spacing: -0.025em;
+                line-height: 1.15;
+                margin-bottom: 12px;
+            }
+            .ai-note-body {
+                font-size: 14px;
+                color: var(--fg2);
+                line-height: 1.75;
+                font-weight: 300;
+                max-width: 46ch;
+            }
+            .ai-note-list {
+                list-style: none;
+                display: flex;
+                flex-direction: column;
+                gap: 14px;
+                font-size: 13.5px;
+                color: var(--fg2);
+                line-height: 1.65;
+            }
+            .ai-note-list li {
+                padding-left: 16px;
+                border-left: 1px solid rgba(74, 122, 155, 0.45);
+            }
+            .ai-note-list strong {
+                color: var(--fg);
+                font-weight: 600;
+            }
+
+            /* ─── SHARE POINTS ─── */
+            .share-points {
+                display: flex;
+                flex-direction: column;
+                gap: 32px;
+            }
+            .share-point-title {
+                font-size: 15px;
+                font-weight: 600;
+                letter-spacing: -0.01em;
+                margin-bottom: 8px;
+            }
+            .share-point-desc {
+                font-size: 14px;
+                color: var(--fg2);
+                line-height: 1.7;
+                font-weight: 300;
+            }
+            .share-point-desc code,
+            .principle-desc code {
+                font-family: var(--font-mono);
+                font-size: 12px;
+                color: var(--fg3);
+            }
+
+            /* ─── OSS ─── */
+            .oss-heading {
+                font-size: clamp(24px, 3vw, 36px);
+                font-weight: 600;
+                letter-spacing: -0.025em;
+                margin-bottom: 12px;
+                line-height: 1.1;
+            }
+            .oss-body {
+                font-size: 15px;
+                color: var(--fg2);
+                line-height: 1.65;
+                font-weight: 300;
+                margin-bottom: 24px;
+            }
+            .oss-body code {
+                font-family: var(--font-mono);
+                font-size: 12px;
+                color: var(--fg3);
+            }
+            .oss-links {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            /* ─── CTA ACTIONS ─── */
+            .cta-actions {
+                display: flex;
+                gap: 12px;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            /* ─── 3-STEP GRID ─── */
+            .steps-three {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            /* ─── MOBILE OVERRIDES (must follow base rules) ─── */
+            @media (max-width: 900px) {
+                .platform-grid {
+                    grid-template-columns: 1fr;
+                }
+                .steps-three {
+                    grid-template-columns: 1fr;
+                    gap: 32px;
+                }
+                .ai-note {
+                    grid-template-columns: 1fr;
+                    gap: 26px;
+                    padding: 26px 22px;
+                }
+                .platform-card {
+                    padding: 18px 18px 16px;
+                }
+                .install-block code {
+                    white-space: pre-wrap;
+                    word-break: break-all;
+                }
+                .hero-title {
+                    font-size: clamp(34px, 11vw, 56px);
+                }
             }
         </style>
     </head>
@@ -1297,7 +1674,8 @@
                 <ul class="nav-links">
                     <li><a href="#principles">Why</a></li>
                     <li><a href="#features">Features</a></li>
-                    <li><a href="#share">Sharing</a></li>
+                    <li><a href="/docs/">Docs</a></li>
+                    <li><a href="#download">Download</a></li>
                     <li>
                         <a
                             href="https://github.com/Canonical-AI/canonic"
@@ -1308,13 +1686,6 @@
                     </li>
                 </ul>
                 <div class="nav-cta">
-                    <a
-                        class="btn-ghost"
-                        href="https://github.com/Canonical-AI/canonic/releases/latest"
-                        target="_blank"
-                        rel="noopener"
-                        >v0.1.0</a
-                    >
                     <a
                         class="btn-primary"
                         href="https://github.com/Canonical-AI/canonic/releases/latest"
@@ -1333,18 +1704,19 @@
 
             <div class="hero-badge">
                 <div class="hero-badge-dot"></div>
-                Open source · Local-first · No account required
+                Open source · MIT · macOS, Windows, Linux
             </div>
 
             <h1 class="hero-title">
-                The IDE <br />
-                for <em>the Future</em>
+                Your Markdown.<br />
+                With a <em>history</em>.
             </h1>
 
             <p class="hero-sub">
-                A local-first, agentic markdown editor for builders — built on
-                Git. Version control, peer review, and an AI that asks questions
-                instead of writing your docs for you.
+                Canonic is a free, open-source desktop editor for the Markdown
+                files already on your disk. Every workspace is a Git
+                repository, so you can commit a checkpoint, read the diff, and
+                go back — no account, no cloud, no lock-in.
             </p>
 
             <div class="hero-actions">
@@ -1363,26 +1735,33 @@
                             stroke-linejoin="round"
                         />
                     </svg>
-                    Download for Mac
+                    Download Canonic
                 </a>
+                <a class="btn-github" href="/docs/quickstart">
+                    Read the quickstart
+                </a>
+            </div>
+
+            <div class="platform-row">
+                <span class="platform-row-label">Installers for</span>
                 <a
-                    class="btn-github"
-                    href="https://github.com/Canonical-AI/canonic"
+                    href="https://github.com/Canonical-AI/canonic/releases/latest"
                     target="_blank"
                     rel="noopener"
+                    >macOS (.dmg)</a
                 >
-                    <svg
-                        width="14"
-                        height="14"
-                        viewBox="0 0 16 16"
-                        fill="currentColor"
-                    >
-                        <path
-                            d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"
-                        />
-                    </svg>
-                    View source
-                </a>
+                <a
+                    href="https://github.com/Canonical-AI/canonic/releases/latest"
+                    target="_blank"
+                    rel="noopener"
+                    >Windows (.exe)</a
+                >
+                <a
+                    href="https://github.com/Canonical-AI/canonic/releases/latest"
+                    target="_blank"
+                    rel="noopener"
+                    >Linux (.AppImage, .deb, .rpm, .flatpak)</a
+                >
             </div>
 
             <div class="hero-meta">
@@ -1402,7 +1781,7 @@
                             stroke-linecap="round"
                         />
                     </svg>
-                    macOS 12+
+                    Files on your disk
                 </span>
                 <span>
                     <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
@@ -1462,99 +1841,73 @@
                                 font-size: 11px;
                                 color: var(--fg3);
                             "
-                            >canonic — product-vision.md</span
+                            >canonic — why-local-first.md</span
                         >
                     </div>
                     <div class="app-frame-content">
                         <!-- Sidebar -->
                         <div class="app-sidebar">
-                            <div class="sidebar-label">Documents</div>
+                            <div class="sidebar-label">notes/</div>
                             <ul class="sidebar-tree">
-                                <li class="group">▾ 0. Vision</li>
-                                <li class="indent">north-star-metric</li>
-                                <li class="indent active">product-vision</li>
-                                <li class="group">▸ 1. Strategy</li>
-                                <li class="group">▾ 2. Discovery</li>
-                                <li class="indent">problem-statement</li>
-                                <li class="indent">user-research</li>
-                                <li class="group">▸ 3. Planning</li>
-                                <li class="group">▸ 4. Implementation</li>
-                                <li class="group">▸ 5. Monitoring</li>
-                                <li style="margin-top: 12px">README</li>
+                                <li class="group">▾ 0. Product</li>
+                                <li class="indent">vision</li>
+                                <li class="indent active">why-local-first</li>
+                                <li class="indent">roadmap</li>
+                                <li class="group">▸ 1. Research</li>
+                                <li class="group">▸ 2. Decisions</li>
+                                <li style="margin-top: 12px">README.md</li>
                             </ul>
                         </div>
                         <!-- Editor -->
                         <div class="app-editor">
-                            <div class="editor-doc-title">Product Vision</div>
+                            <div class="editor-doc-title">Why local-first</div>
                             <div class="editor-doc-subtitle">
-                                What we're building and why it matters.
+                                notes/why-local-first.md — saved to disk
                             </div>
-                            <div class="editor-h2">Vision Statement</div>
-                            <div class="editor-p">
-                                Canonic is a local-first document editor for
-                                builders — built on Git — that makes version
-                                control, peer review, and AI-assisted thinking
-                                feel native to how good builders already work.
+                            <div class="editor-h2">
+                                The file is the source of truth
                             </div>
-                            <div class="editor-h2">Problem We're Solving</div>
                             <div class="editor-p">
-                                Builders write documents — PRDs, strategies,
-                                roadmaps — in tools that treat them as ephemeral
-                                notes. Notion, Google Docs have no concept of
-                                history, branching, or structured review.
-                                <span class="editor-tag"
-                                    >Final_v3_APPROVED.docx</span
-                                >
-                                is still the state of the art.
+                                Every document here is a plain Markdown file in a
+                                folder I chose. No database, no export step, no
+                                proprietary format to migrate away from.
+                            </div>
+                            <div class="editor-h2">History is just Git</div>
+                            <div class="editor-p">
+                                Saving writes the file. A checkpoint is a commit
+                                — standard Git, readable in any tool I already
+                                use.
                             </div>
                         </div>
-                        <!-- AI Panel -->
+                        <!-- History panel -->
                         <div class="app-ai-panel">
                             <div class="ai-panel-tabs">
-                                <div class="ai-tab">Notes</div>
-                                <div class="ai-tab active">AI</div>
-                                <div class="ai-tab">History</div>
+                                <div class="ai-tab">Comments</div>
+                                <div class="ai-tab active">History</div>
                             </div>
-                            <div class="ai-bubble-user">
-                                What assumptions am I making?
+                            <div class="hist-commit">
+                                <span class="hist-hash">a3f2c1b</span>Rewrite the
+                                opening
+                                <span class="hist-meta">2 minutes ago · you</span>
                             </div>
-                            <div class="ai-bubble-bot">
-                                <strong
-                                    >1. Local-first is a selling point for
-                                    PMs</strong
-                                ><br />
-                                You're assuming PMs care about data ownership as
-                                much as developers do. Is there evidence PMs are
-                                actually frustrated by SaaS lock-in?<br /><br />
-                                <strong
-                                    >2. Git concepts translate cleanly</strong
-                                ><br />
-                                The doc assumes PMs will intuitively understand
-                                branches/commits/merges.
+                            <div class="hist-commit">
+                                <span class="hist-hash">8d91e04</span>Add storage
+                                section
+                                <span class="hist-meta">yesterday · you</span>
                             </div>
-                            <div class="ai-tools">
-                                <div class="ai-tools-label">Agent tools</div>
-                                <div class="ai-tool-row">
-                                    <div class="ai-tool-name">
-                                        Index workspace
-                                    </div>
-                                    <div class="ai-tool-toggle"></div>
+                            <div class="hist-commit">
+                                <span class="hist-hash">2c44a17</span>Initial
+                                commit
+                                <span class="hist-meta">3 days ago · you</span>
+                            </div>
+                            <div class="hist-label">Diff · a3f2c1b</div>
+                            <div class="hist-diff">
+                                <div class="hist-del">- Markdown is nice.</div>
+                                <div class="hist-add">
+                                    + Every doc is a .md file you own.
                                 </div>
-                                <div class="ai-tool-row">
-                                    <div class="ai-tool-name">
-                                        Read docs on demand
-                                    </div>
-                                    <div class="ai-tool-toggle off"></div>
-                                </div>
-                                <div class="ai-tool-row">
-                                    <div class="ai-tool-name">Web search</div>
-                                    <div class="ai-tool-toggle off"></div>
-                                </div>
-                                <div class="ai-tool-row">
-                                    <div class="ai-tool-name">
-                                        Post comments
-                                    </div>
-                                    <div class="ai-tool-toggle off"></div>
+                                <div class="hist-add">
+                                    + Commits are real Git commits.
                                 </div>
                             </div>
                         </div>
@@ -1567,47 +1920,29 @@
         <div class="manifesto">
             <div class="marquee-track" id="marquee">
                 <span class="marquee-item highlight"
-                    >Your files, your machine</span
+                    >Plain Markdown on disk</span
                 >
-                <span class="marquee-item">No cloud sync</span>
+                <span class="marquee-item">Real Git history</span>
+                <span class="marquee-item highlight">No account</span>
+                <span class="marquee-item">Bring your own repo</span>
                 <span class="marquee-item highlight"
-                    >Git-native versioning</span
+                    >AI optional, off by default</span
                 >
-                <span class="marquee-item">Branch your ideas</span>
-                <span class="marquee-item highlight"
-                    >AI that asks, not answers</span
-                >
-                <span class="marquee-item">P2P sharing</span>
-                <span class="marquee-item highlight">Open source, forever</span>
-                <span class="marquee-item">No account required</span>
-                <span class="marquee-item highlight"
-                    >Your files, your machine</span
-                >
-                <span class="marquee-item">No cloud sync</span>
-                <span class="marquee-item highlight"
-                    >Git-native versioning</span
-                >
-                <span class="marquee-item">Branch your ideas</span>
-                <span class="marquee-item highlight"
-                    >AI that asks, not answers</span
-                >
-                <span class="marquee-item">P2P sharing</span>
-                <span class="marquee-item highlight">Open source, forever</span>
-                <span class="marquee-item">No account required</span>
+                <span class="marquee-item">macOS · Windows · Linux</span>
+                <span class="marquee-item highlight">MIT licensed</span>
             </div>
         </div>
 
         <!-- PRINCIPLES -->
         <section class="principles" id="principles">
             <div class="container">
-                <div class="section-label">Philosophy</div>
+                <div class="section-label">Why Canonic</div>
                 <h2 class="section-title fade-in">
-                    Built on beliefs,<br />not features.
+                    Local files.<br />Real history.
                 </h2>
                 <p class="section-sub fade-in">
-                    Most builder tools are built around either impmlementation
-                    or activity metrics. Canonic is here to solve hardest part:
-                    deciding what to build.
+                    Canonic is a Markdown editor, not a workspace you rent.
+                    Everything below follows from that one decision.
                 </p>
 
                 <div class="principles-grid fade-in">
@@ -1619,9 +1954,10 @@
                             Local is not a limitation
                         </div>
                         <div class="principle-desc">
-                            Your documents live on your machine. No subscription
-                            holds them hostage. No breach can expose them. No
-                            outage interrupts your flow.
+                            Your documents live in a folder you chose, as plain
+                            <code>.md</code> files. No subscription holds them
+                            hostage. No breach can expose them. No outage
+                            interrupts a sentence.
                         </div>
                     </div>
                     <div class="principle-card">
@@ -1629,18 +1965,13 @@
                             02
                         </div>
                         <div class="principle-title">
-                            Version control is for everyone
+                            History is for everyone
                         </div>
                         <div class="principle-desc">
-                            Engineers have Git. PMs have
-                            <code
-                                style="
-                                    font-family: var(--font-mono);
-                                    font-size: 12px;
-                                    color: var(--fg3);
-                                "
-                                >Final_v3_APPROVED.docx</code
-                            >. That's absurd. Every decision deserves a history.
+                            Engineers have <code>git log</code>. Everyone else
+                            has <code>Final_v3_APPROVED.docx</code>. Every
+                            checkpoint in Canonic is a real commit, so you can
+                            see what changed, when, and why.
                         </div>
                     </div>
                     <div class="principle-card">
@@ -1648,12 +1979,12 @@
                             03
                         </div>
                         <div class="principle-title">
-                            AI should challenge, not replace
+                            Plain text outlives apps
                         </div>
                         <div class="principle-desc">
-                            The best thinking tool isn't one that writes for you
-                            — it's one that pokes holes in your reasoning and
-                            forces you to be precise.
+                            Markdown opens in any editor, on any OS, years from
+                            now. Nothing needs to be exported before you can
+                            leave — the files were always yours.
                         </div>
                     </div>
                     <div class="principle-card">
@@ -1661,12 +1992,13 @@
                             04
                         </div>
                         <div class="principle-title">
-                            Sharing without surveillance
+                            Bring your own repo
                         </div>
                         <div class="principle-desc">
-                            Share a document directly from your machine to a
-                            peer's browser. Token-secured, scoped to exactly
-                            what you want, with zero middlemen.
+                            Open any folder — including one that already has a
+                            <code>.git</code> directory. Canonic switches to
+                            external-git mode, and the commits you make appear
+                            in <code>git log</code> beside everyone else's.
                         </div>
                     </div>
                     <div class="principle-card">
@@ -1674,12 +2006,12 @@
                             05
                         </div>
                         <div class="principle-title">
-                            Open source by default
+                            No account, ever
                         </div>
                         <div class="principle-desc">
-                            The code is on GitHub. Fork it, audit it, extend it.
-                            Trust shouldn't require faith — it should come from
-                            reading the source.
+                            No sign-up, no seat count, no sync service to cancel.
+                            Install it, open a folder, start writing. There is
+                            nothing to log into.
                         </div>
                     </div>
                     <div class="principle-card">
@@ -1687,12 +2019,12 @@
                             06
                         </div>
                         <div class="principle-title">
-                            Structure enables clarity
+                            Open source by default
                         </div>
                         <div class="principle-desc">
-                            Starting from a product framework isn't a shortcut —
-                            it's a forcing function. Good documents require good
-                            structure. Templates are the scaffold.
+                            The code is MIT licensed and on GitHub. Fork it,
+                            audit it, build it yourself. Trust shouldn't require
+                            faith — it should come from reading the source.
                         </div>
                     </div>
                 </div>
@@ -1702,106 +2034,127 @@
         <!-- FEATURES -->
         <section class="features" id="features">
             <div class="container">
-                <div class="section-label">Capabilities</div>
+                <div class="section-label">What it does</div>
                 <h2 class="section-title fade-in">
-                    Everything a serious<br />document needs.
+                    A serious editor for<br />plain-text documents.
                 </h2>
 
                 <div class="features-list">
                     <div class="feature-item fade-in">
                         <div class="feature-icon">⎇</div>
-                        <div class="feature-title">Git-native versioning</div>
+                        <div class="feature-title">Git history and diffs</div>
                         <div class="feature-desc">
-                            Every workspace is a real Git repo. Branch ideas,
-                            commit checkpoints, diff decisions, merge thinking.
-                            No terminal required — but it's all standard Git
-                            under the hood.
+                            Commit a checkpoint when a decision is made — not on
+                            every keystroke. Read the log, open a per-commit
+                            diff, restore an earlier version. It is standard
+                            Git, so any tool can read it.
                         </div>
                         <div class="feature-code">
                             <span class="comment"
-                                ># Under the hood, it's just git</span
+                                ># The log, from your own terminal</span
                             ><br />
                             <span class="kw">git</span> log --oneline<br />
-                            <span class="str">a3f2c1b</span> Add competitive
-                            analysis section<br />
-                            <span class="str">8d91e04</span> Revise problem
-                            statement<br />
-                            <span class="str">2c44a17</span> Initialize PM
-                            Framework workspace
+                            <span class="str">a3f2c1b</span> Rewrite the opening
+                            section<br />
+                            <span class="str">8d91e04</span> Add storage
+                            notes<br />
+                            <span class="str">2c44a17</span> Initial commit
                         </div>
                     </div>
 
                     <div class="feature-item fade-in">
-                        <div class="feature-icon">◈</div>
+                        <div class="feature-icon">◌</div>
                         <div class="feature-title">
-                            AI that challenges your thinking
+                            Markdown that stays Markdown
                         </div>
                         <div class="feature-desc">
-                            The AI assistant has your full document in context.
-                            It's configured not to write for you — instead it
-                            surfaces assumptions, asks uncomfortable questions,
-                            and stress-tests your logic.
-                        </div>
-                        <div class="feature-code">
-                            <span class="comment"
-                                >// system prompt fragment</span
-                            ><br />
-                            <span class="str"
-                                >"Never generate document content.</span
-                            ><br />
-                            <span class="str"
-                                >&nbsp;Ask questions that expose gaps.</span
-                            ><br />
-                            <span class="str"
-                                >&nbsp;Challenge assumptions directly."</span
-                            >
+                            A WYSIWYG editor built on Milkdown: GFM tables,
+                            wiki-links, mermaid diagrams, a slash menu, and
+                            find &amp; replace across the workspace. On disk it
+                            is still just <code>.md</code>.
                         </div>
                     </div>
 
                     <div class="feature-item fade-in">
                         <div class="feature-icon">⊕</div>
                         <div class="feature-title">
-                            Inline comments with anchors
+                            Comments anchored to text
                         </div>
                         <div class="feature-desc">
-                            Select any text to leave a comment anchored to that
-                            exact passage. Comments persist across restarts,
-                            survive edits, and sync back when you receive a
-                            shared document.
-                        </div>
-                    </div>
-
-                    <div class="feature-item fade-in">
-                        <div class="feature-icon">◻</div>
-                        <div class="feature-title">PM Framework templates</div>
-                        <div class="feature-desc">
-                            Start from a blank repo or a production-ready PM
-                            framework: Vision, Strategy, Discovery, Planning,
-                            Implementation, Monitoring. 12 structured documents,
-                            one git commit.
+                            Select a passage and leave a comment on it. Comments
+                            persist across restarts, survive edits, and travel
+                            with a shared document.
                         </div>
                     </div>
 
                     <div class="feature-item fade-in">
                         <div class="feature-icon">⌕</div>
-                        <div class="feature-title">Full-text search</div>
+                        <div class="feature-title">
+                            Full-text search, on-device
+                        </div>
                         <div class="feature-desc">
-                            FlexSearch indexes your entire workspace locally.
-                            Instant results, ranked by relevance, with
-                            highlighted excerpts. No data leaves your machine.
+                            FlexSearch indexes the workspace locally. Instant
+                            results with highlighted excerpts — no index upload,
+                            no search server.
                         </div>
                     </div>
 
                     <div class="feature-item fade-in">
-                        <div class="feature-icon">◌</div>
-                        <div class="feature-title">Markdown-native editor</div>
+                        <div class="feature-icon">⇄</div>
+                        <div class="feature-title">Share a link, not an account</div>
                         <div class="feature-desc">
-                            Built on Milkdown — a clean, beautiful markdown
-                            editor that feels like writing. Refs, tags, and
-                            interdependency tracking baked in. Your documents
-                            are plain .md files on disk.
+                            Share one file, a folder, or the whole workspace over
+                            a temporary tunnel. The recipient opens a link in a
+                            browser — no signup — and stopping the session kills
+                            the URL immediately.
                         </div>
                     </div>
+
+                    <div class="feature-item fade-in">
+                        <div class="feature-icon">▣</div>
+                        <div class="feature-title">
+                            A desktop app, not a tab
+                        </div>
+                        <div class="feature-desc">
+                            Built with Tauri (Rust) and Vue, and shipped for
+                            macOS, Windows, and Linux. One window that opens
+                            folders, not a browser pretending to be an editor.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI NOTE -->
+        <section class="ai-note-section">
+            <div class="container">
+                <div class="ai-note fade-in">
+                    <div>
+                        <div class="section-label">AI</div>
+                        <h2 class="ai-note-title">Optional. Off by default.</h2>
+                        <p class="ai-note-body">
+                            Canonic writes nothing for you unless you ask. There
+                            is no assistant in the way of the document: inline
+                            completions are a setting you can leave alone
+                            forever.
+                        </p>
+                    </div>
+                    <ul class="ai-note-list">
+                        <li>
+                            <strong>Off by default.</strong> No provider
+                            configured means no AI calls at all.
+                        </li>
+                        <li>
+                            <strong>Bring your own key.</strong> Any
+                            OpenAI-compatible provider; the key is stored in
+                            your local config file.
+                        </li>
+                        <li>
+                            <strong>Nothing else depends on it.</strong> Editor,
+                            history, search, comments, and sharing work with no
+                            key and no network.
+                        </li>
+                    </ul>
                 </div>
             </div>
         </section>
@@ -1811,53 +2164,43 @@
             <div class="container">
                 <div class="section-label">Sharing</div>
                 <h2 class="section-title fade-in">
-                    P2P. No middleman.<br />Just a link.
+                    A link. No middleman.
                 </h2>
                 <p class="section-sub fade-in">
-                    Hit share. Get a URL. Your peer opens it in their browser
-                    and sees your document — served directly from your machine
-                    over a secure Cloudflare tunnel. Nothing goes through our
-                    servers.
+                    Pick a scope, hit Share, send the URL. The recipient reads
+                    the document in a browser over a temporary tunnel — no
+                    account for either of you, and nothing stored on a server of
+                    ours.
                 </p>
 
                 <div class="share-layout">
                     <div class="share-visual fade-in">
                         <div class="share-card">
                             <div class="share-card-label">
-                                Share · product-vision.md
+                                Share · notes/why-local-first.md
                             </div>
                             <div class="share-url">
-                                https://graceful-tiger-49f2.trycloudflare.com/doc?token=a3f2c1b8d91e...
+                                https://&lt;session&gt;.trycloudflare.com/doc?token=…
                             </div>
                             <div class="share-scope-pills">
-                                <div class="share-pill">none</div>
-                                <div class="share-pill active">file</div>
-                                <div class="share-pill">directory</div>
+                                <div class="share-pill">file</div>
+                                <div class="share-pill active">directory</div>
                                 <div class="share-pill">workspace</div>
                             </div>
                         </div>
 
                         <div class="share-arrow">
                             <div class="share-arrow-line"></div>
-                            <span>direct tunnel</span>
-                            <div
-                                class="share-arrow-line"
-                                style="
-                                    background: linear-gradient(
-                                        to left,
-                                        rgba(74, 122, 155, 0.2),
-                                        transparent
-                                    );
-                                "
-                            ></div>
+                            <span>temporary tunnel</span>
+                            <div class="share-arrow-line"></div>
                         </div>
 
                         <div class="peer-card">
                             <div class="peer-avatar">JA</div>
                             <div class="peer-info">
-                                <div class="peer-name">johns-mac.local</div>
+                                <div class="peer-name">your-machine.local</div>
                                 <div class="peer-status">
-                                    reading · product-vision.md
+                                    reading · why-local-first.md
                                 </div>
                             </div>
                             <div class="peer-badge">connected</div>
@@ -1865,97 +2208,112 @@
                     </div>
 
                     <div class="fade-in">
-                        <div
-                            style="
-                                display: flex;
-                                flex-direction: column;
-                                gap: 32px;
-                            "
-                        >
+                        <div class="share-points">
                             <div>
-                                <div
-                                    style="
-                                        font-size: 15px;
-                                        font-weight: 600;
-                                        letter-spacing: -0.01em;
-                                        margin-bottom: 8px;
-                                    "
-                                >
-                                    Token-secured access
+                                <div class="share-point-title">
+                                    Scoped to exactly what you choose
                                 </div>
-                                <div
-                                    style="
-                                        font-size: 14px;
-                                        color: var(--fg2);
-                                        line-height: 1.7;
-                                        font-weight: 300;
-                                    "
-                                >
-                                    Every share session generates a unique
-                                    token. Your peer needs both the URL and the
-                                    token. Stop sharing and the token is
-                                    instantly revoked — no cleanup required.
+                                <div class="share-point-desc">
+                                    Share a single file, a folder, or the whole
+                                    workspace. A <code>.canonicignore</code> file
+                                    keeps sensitive folders out — same syntax as
+                                    <code>.gitignore</code>.
                                 </div>
                             </div>
                             <div>
-                                <div
-                                    style="
-                                        font-size: 15px;
-                                        font-weight: 600;
-                                        letter-spacing: -0.01em;
-                                        margin-bottom: 8px;
-                                    "
-                                >
-                                    Scoped to exactly what you want
+                                <div class="share-point-title">
+                                    Read, or read and comment
                                 </div>
-                                <div
-                                    style="
-                                        font-size: 14px;
-                                        color: var(--fg2);
-                                        line-height: 1.7;
-                                        font-weight: 300;
-                                    "
-                                >
-                                    Share a single file, a whole directory, or
-                                    the entire workspace. Use
-                                    <code
-                                        style="
-                                            font-family: var(--font-mono);
-                                            font-size: 12px;
-                                            color: var(--fg3);
-                                        "
-                                        >.canonicignore</code
-                                    >
-                                    to exclude sensitive folders — same syntax
-                                    as .gitignore.
+                                <div class="share-point-desc">
+                                    Give a reader view access, or let them leave
+                                    comments. Their comments come back with the
+                                    document — no realtime infrastructure, no
+                                    accounts.
                                 </div>
                             </div>
                             <div>
-                                <div
-                                    style="
-                                        font-size: 15px;
-                                        font-weight: 600;
-                                        letter-spacing: -0.01em;
-                                        margin-bottom: 8px;
-                                    "
-                                >
-                                    Comments sync back
+                                <div class="share-point-title">
+                                    Stop sharing, link dies
                                 </div>
-                                <div
-                                    style="
-                                        font-size: 14px;
-                                        color: var(--fg2);
-                                        line-height: 1.7;
-                                        font-weight: 300;
-                                    "
-                                >
-                                    When you receive a shared doc, comments are
-                                    included. When your peer leaves a comment,
-                                    it comes back with the document — no
-                                    accounts, no realtime infrastructure needed.
+                                <div class="share-point-desc">
+                                    The URL is valid only while the session runs.
+                                    Press stop and it is revoked immediately;
+                                    there is no hosted copy to clean up.
                                 </div>
                             </div>
                         </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DOWNLOAD -->
+        <section class="download-section" id="download">
+            <div class="container">
+                <div class="section-label">Download</div>
+                <h2 class="section-title fade-in">
+                    Get the build for<br />your machine.
+                </h2>
+                <p class="section-sub fade-in">
+                    Free and MIT licensed, no account. Every link below opens the
+                    latest GitHub release, where the current installers for all
+                    three platforms are listed.
+                </p>
+
+                <div class="platform-grid fade-in">
+                    <div class="platform-card">
+                        <div class="platform-card-name">macOS</div>
+                        <div class="platform-card-assets">
+                            .dmg — universal build for Apple Silicon and Intel
+                        </div>
+                        <a
+                            href="https://github.com/Canonical-AI/canonic/releases/latest"
+                            target="_blank"
+                            rel="noopener"
+                            >Download for macOS →</a
+                        >
+                    </div>
+                    <div class="platform-card">
+                        <div class="platform-card-name">Windows</div>
+                        <div class="platform-card-assets">
+                            .exe — x64 installer
+                        </div>
+                        <a
+                            href="https://github.com/Canonical-AI/canonic/releases/latest"
+                            target="_blank"
+                            rel="noopener"
+                            >Download for Windows →</a
+                        >
+                    </div>
+                    <div class="platform-card">
+                        <div class="platform-card-name">Linux</div>
+                        <div class="platform-card-assets">
+                            .AppImage · .deb · .rpm · .flatpak — x64 and arm64
+                        </div>
+                        <a
+                            href="https://github.com/Canonical-AI/canonic/releases/latest"
+                            target="_blank"
+                            rel="noopener"
+                            >Download for Linux →</a
+                        >
+                    </div>
+                </div>
+
+                <div class="install-block fade-in">
+                    <div class="install-block-label">
+                        Or install from a terminal
+                    </div>
+                    <code
+                        >curl -fsSL
+                        https://raw.githubusercontent.com/Canonical-AI/canonic/main/install.sh
+                        | sh</code
+                    >
+                    <code>brew tap Canonical-AI/tap &amp;&amp; brew install --cask canonic</code>
+                    <div class="install-note">
+                        The install script detects your OS and architecture.
+                        Homebrew is macOS only. Prefer to read the steps first?
+                        Start with the
+                        <a href="/docs/quickstart">quickstart</a>.
                     </div>
                 </div>
             </div>
@@ -1966,43 +2324,35 @@
             <div class="container">
                 <div class="section-label">Get started</div>
                 <h2 class="section-title fade-in">
-                    From download to<br />first commit in 60 seconds.
+                    From download to<br />first commit in a minute.
                 </h2>
 
-                <div class="steps fade-in">
+                <div class="steps fade-in steps-three">
                     <div class="step">
                         <div class="step-num">01</div>
-                        <div class="step-title">Download</div>
+                        <div class="step-title">Install</div>
                         <div class="step-desc">
-                            Grab the .dmg. No installer wizard. Drag to
-                            Applications. Open.
+                            Grab the .dmg, the .exe, or a Linux package. No
+                            installer wizard on macOS — drag it to Applications
+                            and open it.
                         </div>
                     </div>
                     <div class="step">
                         <div class="step-num">02</div>
-                        <div class="step-title">Open a workspace</div>
+                        <div class="step-title">Open a folder</div>
                         <div class="step-desc">
-                            Point Canonic at any folder. It initializes a Git
-                            repo automatically. Or start with the PM Framework
-                            template.
+                            Point Canonic at a folder. A new workspace gets
+                            <code>git init</code> and a first commit; a folder
+                            that already has a repo opens in external-git mode.
                         </div>
                     </div>
                     <div class="step">
                         <div class="step-num">03</div>
-                        <div class="step-title">Write &amp; commit</div>
+                        <div class="step-title">Write, then commit</div>
                         <div class="step-desc">
-                            Write in Markdown. Hit ⌘S to save. Commit a
-                            checkpoint when a decision is made — not on every
-                            keystroke.
-                        </div>
-                    </div>
-                    <div class="step">
-                        <div class="step-num">04</div>
-                        <div class="step-title">Share a link</div>
-                        <div class="step-desc">
-                            Hit Fork or Share. Get a URL that serves your doc
-                            directly from your machine. No signup for you or
-                            your reader.
+                            Write in Markdown. Save writes the file to disk.
+                            Commit a checkpoint when a decision is made — history
+                            and diffs are one click away.
                         </div>
                     </div>
                 </div>
@@ -2015,69 +2365,58 @@
                 <div class="oss-inner">
                     <div class="oss-text fade-in">
                         <div class="section-label">Open source</div>
-                        <h2
-                            style="
-                                font-size: clamp(24px, 3vw, 36px);
-                                font-weight: 600;
-                                letter-spacing: -0.025em;
-                                margin-bottom: 12px;
-                                line-height: 1.1;
-                            "
-                        >
+                        <h2 class="oss-heading">
                             Read the code.<br /><span style="color: #c0614a"
                                 >Trust the tool.</span
                             >
                         </h2>
-                        <p
-                            style="
-                                font-size: 15px;
-                                color: var(--fg2);
-                                line-height: 1.65;
-                                font-weight: 300;
-                                margin-bottom: 24px;
-                            "
-                        >
-                            Canonic is MIT licensed and fully open source. No
+                        <p class="oss-body">
+                            Canonic is MIT licensed and developed in the open. No
                             telemetry, no analytics, no black boxes. The source
-                            is on GitHub —
-                            <code
-                                style="
-                                    font-family: var(--font-mono);
-                                    font-size: 12px;
-                                    color: var(--fg3);
-                                "
-                                >Canonical-AI/canonic</code
-                            >
-                            — and contributions are welcome.
+                            is at
+                            <code>Canonical-AI/canonic</code> — an editor built
+                            with Vue and a Tauri (Rust) shell, which is why it
+                            ships as a small native window on three platforms
+                            instead of a bundled browser.
                         </p>
-                        <a
-                            class="btn-github"
-                            style="display: inline-flex"
-                            href="https://github.com/Canonical-AI/canonic"
-                            target="_blank"
-                            rel="noopener"
-                        >
-                            <svg
-                                width="14"
-                                height="14"
-                                viewBox="0 0 16 16"
-                                fill="currentColor"
+                        <div class="oss-links">
+                            <a
+                                class="btn-github"
+                                style="display: inline-flex"
+                                href="https://github.com/Canonical-AI/canonic"
+                                target="_blank"
+                                rel="noopener"
                             >
-                                <path
-                                    d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"
-                                />
-                            </svg>
-                            Canonical-AI/canonic
-                        </a>
+                                <svg
+                                    width="14"
+                                    height="14"
+                                    viewBox="0 0 16 16"
+                                    fill="currentColor"
+                                >
+                                    <path
+                                        d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"
+                                    />
+                                </svg>
+                                Canonical-AI/canonic
+                            </a>
+                            <a
+                                class="btn-github"
+                                style="display: inline-flex"
+                                href="https://github.com/Canonical-AI/canonic#build-from-source"
+                                target="_blank"
+                                rel="noopener"
+                                >Build from source</a
+                            >
+                        </div>
                     </div>
                     <div class="oss-stats fade-in">
                         <div class="oss-stat">
                             <div class="oss-num">0</div>
-                            <div class="oss-label">servers touched</div>
+                            <div class="oss-label">accounts needed</div>
                         </div>
                         <div class="oss-stat">
-                            <div class="oss-num">0</div>
-                            <div class="oss-label">accounts needed</div>
+                            <div class="oss-num">.md</div>
+                            <div class="oss-label">file format</div>
                         </div>
                         <div class="oss-stat">
                             <div class="oss-num">∞</div>
@@ -2097,18 +2436,10 @@
                     <span style="color: #d1a181">you.</span>
                 </div>
                 <p class="cta-sub fade-in">
-                    No subscription. No cloud. No surveillance. Just a tool that
-                    respects your thinking.
+                    No subscription. No cloud. No surveillance. Just a Markdown
+                    editor that keeps history and stays out of the way.
                 </p>
-                <div
-                    style="
-                        display: flex;
-                        gap: 12px;
-                        justify-content: center;
-                        flex-wrap: wrap;
-                    "
-                    class="fade-in"
-                >
+                <div class="cta-actions fade-in">
                     <a
                         class="btn-download"
                         style="font-size: 14px; padding: 13px 28px"
@@ -2130,27 +2461,14 @@
                                 stroke-linejoin="round"
                             />
                         </svg>
-                        Download for Mac — Free
+                        Download — free
                     </a>
                     <a
                         class="btn-github"
                         style="font-size: 13px; padding: 13px 22px"
-                        href="https://github.com/Canonical-AI/canonic"
-                        target="_blank"
-                        rel="noopener"
+                        href="/docs/quickstart"
+                        >Read the quickstart</a
                     >
-                        <svg
-                            width="14"
-                            height="14"
-                            viewBox="0 0 16 16"
-                            fill="currentColor"
-                        >
-                            <path
-                                d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"
-                            />
-                        </svg>
-                        View on GitHub
-                    </a>
                 </div>
             </div>
         </section>
@@ -2249,14 +2567,8 @@
                     <span class="footer-copy">© 2026 · MIT License</span>
                 </div>
                 <ul class="footer-links">
-                    <li>
-                        <a
-                            href="https://github.com/Canonical-AI/canonic/wiki"
-                            target="_blank"
-                            rel="noopener"
-                            >Documentation</a
-                        >
-                    </li>
+                    <li><a href="/docs/quickstart">Quickstart</a></li>
+                    <li><a href="/docs/storage">Storage</a></li>
                     <li>
                         <a
                             href="https://github.com/Canonical-AI/canonic"
@@ -2270,7 +2582,15 @@
                             href="https://github.com/Canonical-AI/canonic/releases"
                             target="_blank"
                             rel="noopener"
-                            >Changelog</a
+                            >Releases</a
+                        >
+                    </li>
+                    <li>
+                        <a
+                            href="https://github.com/Canonical-AI/canonic/blob/main/LICENSE"
+                            target="_blank"
+                            rel="noopener"
+                            >MIT License</a
                         >
                     </li>
                 </ul>
@@ -2461,49 +2781,5 @@
             }
         </script>
 
-        <script>
-            // ─── Dynamic latest release download link ───
-            (async function () {
-                const REPO = "Canonical-AI/canonic";
-                const FALLBACK = `https://github.com/${REPO}/releases/latest`;
-
-                try {
-                    const res = await fetch(
-                        `https://api.github.com/repos/${REPO}/releases/latest`,
-                        {
-                            headers: { Accept: "application/vnd.github+json" },
-                        },
-                    );
-                    if (!res.ok) return;
-                    const release = await res.json();
-
-                    // Find the macOS .dmg asset
-                    const dmg = release.assets?.find((a) =>
-                        /\.dmg$/i.test(a.name),
-                    );
-                    const downloadUrl = dmg
-                        ? dmg.browser_download_url
-                        : FALLBACK;
-
-                    // Update all download buttons
-                    document
-                        .querySelectorAll(".btn-download")
-                        .forEach((btn) => {
-                            btn.href = downloadUrl;
-                            btn.setAttribute("download", dmg ? dmg.name : "");
-                        });
-
-                    // Update version badge with the real tag
-                    if (release.tag_name) {
-                        const badge = document.querySelector(
-                            ".nav-cta .btn-ghost",
-                        );
-                        if (badge) badge.textContent = release.tag_name;
-                    }
-                } catch (_) {
-                    // Network failure — buttons already fall back to releases page
-                }
-            })();
-        </script>
     </body>
 </html>

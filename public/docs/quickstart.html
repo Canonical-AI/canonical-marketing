@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Quickstart — install Canonic and make your first commit</title>
+<meta name="description" content="Install Canonic on macOS, Windows, or Linux, open a folder as a workspace, write Markdown, and commit your first checkpoint." />
+<link rel="canonical" href="https://canonic-ai.com/docs/quickstart" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0c0e12" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Canonic" />
+<meta property="og:url" content="https://canonic-ai.com/docs/quickstart" />
+<meta property="og:title" content="Quickstart — install Canonic and make your first commit" />
+<meta property="og:description" content="Install Canonic on macOS, Windows, or Linux, open a folder as a workspace, write Markdown, and commit your first checkpoint." />
+<meta property="og:image" content="https://canonic-ai.com/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Quickstart — install Canonic and make your first commit" />
+<meta name="twitter:description" content="Install Canonic on macOS, Windows, or Linux, open a folder as a workspace, write Markdown, and commit your first checkpoint." />
+<meta name="twitter:image" content="https://canonic-ai.com/og.png" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Quickstart — install Canonic and make your first commit",
+  "description": "Install Canonic on macOS, Windows, or Linux, open a folder as a workspace, write Markdown, and commit your first checkpoint.",
+  "url": "https://canonic-ai.com/docs/quickstart",
+  "inLanguage": "en",
+  "isPartOf": { "@type": "WebSite", "name": "Canonic", "url": "https://canonic-ai.com/" },
+  "about": { "@type": "SoftwareApplication", "name": "Canonic", "applicationCategory": "WritingApplication", "operatingSystem": "macOS, Windows, Linux", "license": "https://opensource.org/licenses/MIT" }
+}
+</script>
+<link rel="icon" type="image/svg+xml" href="/logo.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#0c0e12; --bg2:#12151b; --border:rgba(214,207,203,.12); --border-subtle:rgba(214,207,203,.07);
+  --fg:#d6cfcb; --fg2:#a899ad; --fg3:#7b7480; --accent:#4a7a9b; --secondary:#d1a181;
+  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.site-header{border-bottom:1px solid var(--border-subtle);position:sticky;top:0;background:rgba(12,14,18,.9);backdrop-filter:blur(12px);z-index:10}
+.site-header-inner{max-width:920px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:24px}
+.brand{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:13px;letter-spacing:.02em}
+.brand svg{display:block}
+.header-nav{margin-left:auto;display:flex;align-items:center;gap:20px;font-family:var(--mono);font-size:11.5px;color:var(--fg2)}
+.header-nav a:hover{color:var(--fg)}
+.header-nav a[aria-current="page"]{color:var(--fg)}
+.header-nav .btn{border:1px solid var(--border);border-radius:6px;padding:6px 12px;color:var(--fg)}
+.header-nav .btn:hover{border-color:rgba(214,207,203,.3)}
+main{max-width:920px;margin:0 auto;padding:56px 24px 96px}
+.crumbs{font-family:var(--mono);font-size:11px;color:var(--fg3);margin-bottom:28px}
+.crumbs a{color:var(--fg3)}
+.crumbs a:hover{color:var(--fg2)}
+h1{font-size:clamp(30px,4.2vw,44px);font-weight:600;letter-spacing:-.03em;line-height:1.1;margin-bottom:16px}
+.lede{font-size:17px;color:var(--fg2);font-weight:300;max-width:62ch;margin-bottom:44px}
+h2{font-size:22px;font-weight:600;letter-spacing:-.02em;margin:52px 0 14px;padding-top:8px}
+h3{font-size:15px;font-weight:600;letter-spacing:-.01em;margin:28px 0 8px}
+p{color:var(--fg2);font-weight:300;margin-bottom:14px;max-width:68ch}
+p strong,li strong{color:var(--fg);font-weight:600}
+ul,ol{margin:0 0 18px 22px;color:var(--fg2);font-weight:300}
+li{margin-bottom:8px;max-width:64ch}
+li::marker{color:var(--fg3)}
+code{font-family:var(--mono);font-size:.86em;color:#c9bfc2;background:rgba(214,207,203,.06);border:1px solid var(--border-subtle);border-radius:4px;padding:1px 5px}
+pre{background:#0a0c10;border:1px solid var(--border-subtle);border-radius:8px;padding:16px 18px;overflow-x:auto;margin:0 0 20px}
+pre code{background:none;border:0;padding:0;font-size:12.5px;line-height:1.8;color:#cfc6c9}
+pre .c{color:var(--fg3)}
+table{width:100%;border-collapse:collapse;margin:0 0 22px;font-size:14px}
+th{text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--fg3);font-weight:500;padding:8px 12px;border-bottom:1px solid var(--border)}
+td{padding:10px 12px;border-bottom:1px solid var(--border-subtle);color:var(--fg2);font-weight:300;vertical-align:top}
+td code{white-space:nowrap}
+.note{border-left:2px solid var(--accent);background:rgba(74,122,155,.07);padding:14px 18px;border-radius:0 6px 6px 0;margin:0 0 22px;font-size:14px;color:var(--fg2);font-weight:300}
+.note strong{color:var(--fg)}
+.pager{display:flex;justify-content:space-between;gap:16px;margin-top:64px;padding-top:24px;border-top:1px solid var(--border-subtle);font-family:var(--mono);font-size:12px}
+.pager a{color:var(--accent)}
+.pager a:hover{color:#7ba7c4}
+.site-footer{border-top:1px solid var(--border-subtle);padding:28px 24px;font-family:var(--mono);font-size:11px;color:var(--fg3)}
+.site-footer-inner{max-width:920px;margin:0 auto;display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between}
+.site-footer a{color:var(--fg3)}
+.site-footer a:hover{color:var(--fg2)}
+@media (max-width:640px){
+  .header-nav{gap:14px}
+  .header-nav a:not(.btn):not([aria-current]){display:none}
+  main{padding:36px 20px 64px}
+  table{font-size:13px}
+  td,th{padding:8px}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="18" height="18" aria-hidden="true"><rect x="0" y="0" width="47" height="100" rx="9" fill="#1B3D6A"/><rect x="53" y="0" width="47" height="51" rx="9" fill="#F09212"/><rect x="53" y="50" width="47" height="50" rx="9" fill="#CC2020"/></svg><span>canonic</span></a>
+    <nav class="header-nav">
+      <a href="/docs/quickstart" aria-current="page">Quickstart</a>
+      <a href="/docs/storage">Storage</a>
+      <a href="https://github.com/Canonical-AI/canonic" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="/#download">Download</a>
+    </nav>
+  </div>
+</header>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/docs/">Docs</a> / Quickstart</nav>
+<h1>Quickstart</h1>
+<p class="lede">Install Canonic, open a folder, and make your first commit. It takes about five minutes and there is no account to create.</p>
+
+<h2 id="install">1. Install</h2>
+<p>Every build is published on the <a href="https://github.com/Canonical-AI/canonic/releases/latest" target="_blank" rel="noopener">latest GitHub release</a>. Pick the package for your platform:</p>
+<table>
+  <thead><tr><th>Platform</th><th>Package</th><th>Notes</th></tr></thead>
+  <tbody>
+    <tr><td>macOS</td><td><code>.dmg</code></td><td>Universal build (Apple Silicon and Intel). Drag to Applications.</td></tr>
+    <tr><td>Windows</td><td><code>.exe</code></td><td>x64 installer.</td></tr>
+    <tr><td>Linux (glibc)</td><td><code>.AppImage</code>, <code>.deb</code>, <code>.rpm</code></td><td>x64 and arm64.</td></tr>
+    <tr><td>Linux (musl, Arch)</td><td><code>.flatpak</code></td><td>AppImage needs FUSE; Flatpak avoids it.</td></tr>
+  </tbody>
+</table>
+
+<h3>Homebrew (macOS)</h3>
+<pre><code>brew tap Canonical-AI/tap
+brew install --cask canonic</code></pre>
+
+<h3>Install script (macOS and Linux)</h3>
+<pre><code>curl -fsSL https://raw.githubusercontent.com/Canonical-AI/canonic/main/install.sh | sh</code></pre>
+<p>The script detects your OS and architecture, downloads the matching build, and installs it. To pin a version, pass a published tag: <code>-s -- --version &lt;tag&gt;</code>.</p>
+
+<h3>Package managers (Linux)</h3>
+<pre><code><span class="c"># Debian / Ubuntu</span>
+sudo apt install ./canonic_*_amd64.deb
+
+<span class="c"># Fedora / RHEL</span>
+sudo dnf install ./canonic-*.x86_64.rpm
+
+<span class="c"># Flatpak</span>
+flatpak install --user canonic_*.flatpak
+flatpak run ai.canonic.app</code></pre>
+
+<div class="note"><strong>Alpha software.</strong> Releases are tagged <code>-alpha</code>. Keep your documents in Git — which Canonic does for you — and expect rough edges in the newest features.</div>
+
+<h2 id="first-launch">2. First launch</h2>
+<p>Canonic asks for three things on the setup screen:</p>
+<ul>
+  <li><strong>Display name</strong> — required. It appears on the commits and comments you author.</li>
+  <li><strong>AI provider key</strong> — optional. The field is marked <em>“Leave blank to skip for now”</em>; the editor, history, search, comments, and sharing all work without it.</li>
+  <li><strong>Default workspace path</strong> — where new workspaces are created by default.</li>
+</ul>
+<p>These settings are written to <code>~/.config/canonic/config.json</code>. You can change them later from the gear icon, or by editing that file directly (<strong>File → Open Config File</strong> opens it).</p>
+
+<h2 id="workspace">3. Open a workspace</h2>
+<p>A workspace is a folder on your disk. Nothing is imported into a database.</p>
+<ul>
+  <li><strong>New workspace</strong> — pick a folder and a starting template (<em>Blank</em> for a README, or <em>PM Framework</em> for a structured set of starter documents). Canonic runs <code>git init</code> and makes the first commit.</li>
+  <li><strong>Open an existing folder</strong> — including one that already has a <code>.git</code> directory. Canonic detects the repo and switches to <strong>external-git mode</strong>: the current branch shows in the sidebar, per-document branching is hidden, and commits you make here appear in <code>git log</code> next to everyone else’s.</li>
+</ul>
+
+<h2 id="write">4. Write and save</h2>
+<p>Documents are Markdown. The editor gives you GFM tables, wiki-links, mermaid diagrams, a slash menu for blocks, and find &amp; replace across the workspace — but the file on disk stays plain <code>.md</code>.</p>
+<p><strong>Save is not a commit.</strong> <code>Cmd/Ctrl+S</code> writes the file to disk. That is all it does.</p>
+
+<h2 id="commit">5. Commit a checkpoint</h2>
+<p>Commit when a decision is made, not on every keystroke. The commit dialog shows a live diff of what you are about to snapshot, so you can check it before saving.</p>
+<ul>
+  <li>The <strong>History</strong> tab lists commits for the current document, newest first.</li>
+  <li>Click a commit to see a parent-versus-commit diff.</li>
+  <li><strong>Version</strong> in the toolbar tags a commit with a name, such as “Approved by stakeholders”.</li>
+  <li>In a Canonic-created workspace, commits are scoped to the open document. In an existing repo, the same scoping applies.</li>
+</ul>
+
+<h2 id="share">6. Share a link (optional)</h2>
+<p><strong>Share</strong> in the titlebar asks for a scope — one file, a folder, or the whole workspace — and an access level: read, or read and comment. The recipient opens a URL in a browser; no account is needed on either side. Add a <code>.canonicignore</code> file to the workspace root (same syntax as <code>.gitignore</code>) to exclude folders. Press <strong>Stop sharing</strong> and the link stops working immediately.</p>
+
+<h2 id="next">Where to go next</h2>
+<ul>
+  <li><a href="/docs/storage">Storage and files</a> — where your documents, settings, and comments actually live.</li>
+  <li><a href="https://github.com/Canonical-AI/canonic/blob/main/docs/HOWTO.md" target="_blank" rel="noopener">The full HOWTO</a> — keyboard shortcuts, agents, settings, troubleshooting.</li>
+  <li><a href="https://github.com/Canonical-AI/canonic/issues" target="_blank" rel="noopener">Issues</a> — bug reports and feature requests.</li>
+</ul>
+
+<nav class="pager"><a href="/docs/">← All docs</a><a href="/docs/storage">Storage and files →</a></nav>
+</main>
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <span>Canonic · MIT licensed · © 2026</span>
+    <span><a href="/">canonic-ai.com</a> · <a href="/docs/">Docs</a> · <a href="https://github.com/Canonical-AI/canonic" target="_blank" rel="noopener">Source</a></span>
+  </div>
+</footer>
+</body>
+</html>

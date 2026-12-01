@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Storage and files — where Canonic keeps your documents</title>
+<meta name="description" content="Where a Canonic workspace lives: plain Markdown in a folder you chose, a real .git directory, settings and comments in ~/.config/canonic, and Git-bundle backups." />
+<link rel="canonical" href="https://canonic-ai.com/docs/storage" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0c0e12" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Canonic" />
+<meta property="og:url" content="https://canonic-ai.com/docs/storage" />
+<meta property="og:title" content="Storage and files — where Canonic keeps your documents" />
+<meta property="og:description" content="Where a Canonic workspace lives: plain Markdown in a folder you chose, a real .git directory, settings and comments in ~/.config/canonic, and Git-bundle backups." />
+<meta property="og:image" content="https://canonic-ai.com/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Storage and files — where Canonic keeps your documents" />
+<meta name="twitter:description" content="Where a Canonic workspace lives: plain Markdown in a folder you chose, a real .git directory, settings and comments in ~/.config/canonic, and Git-bundle backups." />
+<meta name="twitter:image" content="https://canonic-ai.com/og.png" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Storage and files — where Canonic keeps your documents",
+  "description": "Where a Canonic workspace lives: plain Markdown in a folder you chose, a real .git directory, settings and comments in ~/.config/canonic, and Git-bundle backups.",
+  "url": "https://canonic-ai.com/docs/storage",
+  "inLanguage": "en",
+  "isPartOf": { "@type": "WebSite", "name": "Canonic", "url": "https://canonic-ai.com/" },
+  "about": { "@type": "SoftwareApplication", "name": "Canonic", "applicationCategory": "WritingApplication", "operatingSystem": "macOS, Windows, Linux", "license": "https://opensource.org/licenses/MIT" }
+}
+</script>
+<link rel="icon" type="image/svg+xml" href="/logo.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#0c0e12; --bg2:#12151b; --border:rgba(214,207,203,.12); --border-subtle:rgba(214,207,203,.07);
+  --fg:#d6cfcb; --fg2:#a899ad; --fg3:#7b7480; --accent:#4a7a9b; --secondary:#d1a181;
+  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.site-header{border-bottom:1px solid var(--border-subtle);position:sticky;top:0;background:rgba(12,14,18,.9);backdrop-filter:blur(12px);z-index:10}
+.site-header-inner{max-width:920px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:24px}
+.brand{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:13px;letter-spacing:.02em}
+.brand svg{display:block}
+.header-nav{margin-left:auto;display:flex;align-items:center;gap:20px;font-family:var(--mono);font-size:11.5px;color:var(--fg2)}
+.header-nav a:hover{color:var(--fg)}
+.header-nav a[aria-current="page"]{color:var(--fg)}
+.header-nav .btn{border:1px solid var(--border);border-radius:6px;padding:6px 12px;color:var(--fg)}
+.header-nav .btn:hover{border-color:rgba(214,207,203,.3)}
+main{max-width:920px;margin:0 auto;padding:56px 24px 96px}
+.crumbs{font-family:var(--mono);font-size:11px;color:var(--fg3);margin-bottom:28px}
+.crumbs a{color:var(--fg3)}
+.crumbs a:hover{color:var(--fg2)}
+h1{font-size:clamp(30px,4.2vw,44px);font-weight:600;letter-spacing:-.03em;line-height:1.1;margin-bottom:16px}
+.lede{font-size:17px;color:var(--fg2);font-weight:300;max-width:62ch;margin-bottom:44px}
+h2{font-size:22px;font-weight:600;letter-spacing:-.02em;margin:52px 0 14px;padding-top:8px}
+h3{font-size:15px;font-weight:600;letter-spacing:-.01em;margin:28px 0 8px}
+p{color:var(--fg2);font-weight:300;margin-bottom:14px;max-width:68ch}
+p strong,li strong{color:var(--fg);font-weight:600}
+ul,ol{margin:0 0 18px 22px;color:var(--fg2);font-weight:300}
+li{margin-bottom:8px;max-width:64ch}
+li::marker{color:var(--fg3)}
+code{font-family:var(--mono);font-size:.86em;color:#c9bfc2;background:rgba(214,207,203,.06);border:1px solid var(--border-subtle);border-radius:4px;padding:1px 5px}
+pre{background:#0a0c10;border:1px solid var(--border-subtle);border-radius:8px;padding:16px 18px;overflow-x:auto;margin:0 0 20px}
+pre code{background:none;border:0;padding:0;font-size:12.5px;line-height:1.8;color:#cfc6c9}
+pre .c{color:var(--fg3)}
+table{width:100%;border-collapse:collapse;margin:0 0 22px;font-size:14px}
+th{text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--fg3);font-weight:500;padding:8px 12px;border-bottom:1px solid var(--border)}
+td{padding:10px 12px;border-bottom:1px solid var(--border-subtle);color:var(--fg2);font-weight:300;vertical-align:top}
+td code{white-space:nowrap}
+.note{border-left:2px solid var(--accent);background:rgba(74,122,155,.07);padding:14px 18px;border-radius:0 6px 6px 0;margin:0 0 22px;font-size:14px;color:var(--fg2);font-weight:300}
+.note strong{color:var(--fg)}
+.pager{display:flex;justify-content:space-between;gap:16px;margin-top:64px;padding-top:24px;border-top:1px solid var(--border-subtle);font-family:var(--mono);font-size:12px}
+.pager a{color:var(--accent)}
+.pager a:hover{color:#7ba7c4}
+.site-footer{border-top:1px solid var(--border-subtle);padding:28px 24px;font-family:var(--mono);font-size:11px;color:var(--fg3)}
+.site-footer-inner{max-width:920px;margin:0 auto;display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between}
+.site-footer a{color:var(--fg3)}
+.site-footer a:hover{color:var(--fg2)}
+@media (max-width:640px){
+  .header-nav{gap:14px}
+  .header-nav a:not(.btn):not([aria-current]){display:none}
+  main{padding:36px 20px 64px}
+  table{font-size:13px}
+  td,th{padding:8px}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="18" height="18" aria-hidden="true"><rect x="0" y="0" width="47" height="100" rx="9" fill="#1B3D6A"/><rect x="53" y="0" width="47" height="51" rx="9" fill="#F09212"/><rect x="53" y="50" width="47" height="50" rx="9" fill="#CC2020"/></svg><span>canonic</span></a>
+    <nav class="header-nav">
+      <a href="/docs/quickstart">Quickstart</a>
+      <a href="/docs/storage" aria-current="page">Storage</a>
+      <a href="https://github.com/Canonical-AI/canonic" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="/#download">Download</a>
+    </nav>
+  </div>
+</header>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/docs/">Docs</a> / Storage</nav>
+<h1>Storage and files</h1>
+<p class="lede">Where a Canonic workspace lives, what the app writes outside it, and how to back it up or move it. The short version: your documents are ordinary files in a folder you chose.</p>
+
+<h2 id="workspace">What a workspace is</h2>
+<p>A workspace is a directory. Canonic reads the Markdown files inside it and writes them back in place. A typical workspace looks like this:</p>
+<pre><code>notes/
+├── .git/                  <span class="c"># real Git history for the folder</span>
+├── .canonic-backups/      <span class="c"># only if backups are enabled</span>
+├── .canonicignore         <span class="c"># optional: folders excluded from sharing</span>
+├── README.md
+├── 0-product/
+│   ├── vision.md
+│   └── why-local-first.md
+└── 1-research/
+    └── user-interviews.md</code></pre>
+<p>There is no proprietary document format and no export step. If you stop using Canonic, the folder is still a folder of Markdown files and a Git repository that any other tool can read.</p>
+
+<h2 id="settings">Where settings live</h2>
+<p>Application state lives outside the workspace, in the config directory. On macOS and Linux that is <code>~/.config/canonic/</code>; on Windows it resolves under your user profile. Set <code>CANONIC_CONFIG_DIR</code> to override the location.</p>
+<table>
+  <thead><tr><th>Path</th><th>Contents</th></tr></thead>
+  <tbody>
+    <tr><td><code>config.json</code></td><td>Display name, default workspace path, AI providers and models, sharing defaults, editor preferences.</td></tr>
+    <tr><td><code>workspaces.json</code></td><td>The recent-workspace list shown on launch.</td></tr>
+    <tr><td><code>comments/&lt;document-id&gt;.json</code></td><td>Inline comment threads, one file per document.</td></tr>
+  </tbody>
+</table>
+<p><strong>File → Open Config File</strong> in the app opens <code>config.json</code> in your default editor, which is the quickest way to see the exact path on your machine.</p>
+
+<h2 id="comments">Comments are sidecars</h2>
+<p>Comment threads are stored in the config directory, keyed by document, not inside the workspace. That keeps them out of your commits and out of shared folders — but it also means copying a workspace to another machine brings the documents and the Git history, not the comment threads. Renaming or moving a document inside Canonic migrates its comments with it.</p>
+
+<h2 id="backups">Backups</h2>
+<p>Backups are opt-in and produce standard Git bundles, not a proprietary archive. When enabled, Canonic writes <code>canonic-backup-&lt;timestamp&gt;.bundle</code> files into <code>.canonic-backups/</code> inside the workspace (or a path you choose), on a configurable interval, keeping a configurable number of copies. A bundle is a single-file clone source:</p>
+<pre><code><span class="c"># Restore a bundle into a fresh folder</span>
+git clone .canonic-backups/latest.bundle restored-notes</code></pre>
+<div class="note"><strong>Git history is the primary backup.</strong> If the workspace has a remote, <code>git push</code> already gets your documents off the machine. Bundles are for the case where it does not.</div>
+
+<h2 id="sync">Sync and multi-machine use</h2>
+<ul>
+  <li><strong>Git remotes are the clean option.</strong> Push the workspace to a private remote and clone it on the other machine; history, branches, and documents all travel.</li>
+  <li><strong>File-sync services work, with care.</strong> Syncing a live <code>.git</code> directory through a service that copies files independently can corrupt the repository if two machines write at once. Sync a clone, or sync between sessions, rather than editing the same working copy on two machines.</li>
+</ul>
+
+<h2 id="moving">Moving, removing, uninstalling</h2>
+<ul>
+  <li><strong>Move a workspace:</strong> move the folder, then open it again from the launch screen. The history moves with it because <code>.git</code> is inside the folder.</li>
+  <li><strong>Uninstall the app:</strong> deleting Canonic leaves every workspace untouched. Nothing is deleted from your documents.</li>
+  <li><strong>Remove all app state:</strong> delete the config directory (<code>~/.config/canonic/</code>). That removes settings, the recent list, and comment threads — not your documents.</li>
+</ul>
+
+<h2 id="ai">AI keys and what leaves the machine</h2>
+<p>AI is optional and off by default. If you configure a provider, the key is stored in <code>config.json</code> as plain text on your own disk, and only sent to the provider you chose. With no provider configured, no AI request is made.</p>
+<p>Document content leaves the machine in exactly two cases: a share session you started, which serves the scoped documents to whoever holds the link for as long as it runs; and an AI request, if you configured one. Update checks contact GitHub releases and carry no document data.</p>
+
+<nav class="pager"><a href="/docs/quickstart">← Quickstart</a><a href="/docs/">All docs →</a></nav>
+</main>
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <span>Canonic · MIT licensed · © 2026</span>
+    <span><a href="/">canonic-ai.com</a> · <a href="/docs/">Docs</a> · <a href="https://github.com/Canonical-AI/canonic" target="_blank" rel="noopener">Source</a></span>
+  </div>
+</footer>
+</body>
+</html>
