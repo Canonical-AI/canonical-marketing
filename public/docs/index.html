@@ -45,6 +45,8 @@
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
+main a{color:#7ba7c4}
+main a:hover{color:#a9c9dd}
 .site-header{border-bottom:1px solid var(--border-subtle);position:sticky;top:0;background:rgba(12,14,18,.9);backdrop-filter:blur(12px);z-index:10}
 .site-header-inner{max-width:920px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:24px}
 .brand{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:13px;letter-spacing:.02em}
@@ -100,6 +102,7 @@ td code{white-space:nowrap}
     <nav class="header-nav">
       <a href="/docs/quickstart">Quickstart</a>
       <a href="/docs/storage">Storage</a>
+      <a href="/guides/track-changes-in-markdown">Guides</a>
       <a href="https://github.com/Canonical-AI/canonic" target="_blank" rel="noopener">GitHub</a>
       <a class="btn" href="/#download">Download</a>
     </nav>
@@ -108,12 +111,18 @@ td code{white-space:nowrap}
 <main>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Docs</nav>
 <h1>Docs</h1>
-<p class="lede">Two pages that answer the questions people actually ask before installing: how do I start, and where do my files go?</p>
+<p class="lede">How to install Canonic, where your files actually go, and how to keep a readable history of what you write.</p>
 
 <h2>Start here</h2>
 <ul>
   <li><a href="/docs/quickstart"><strong>Quickstart</strong></a> — install on macOS, Windows, or Linux, open a folder, write, commit, share a link.</li>
   <li><a href="/docs/storage"><strong>Storage and files</strong></a> — what a workspace is, where settings and comments live, backups, sync, uninstalling.</li>
+</ul>
+
+<h2>Guides and templates</h2>
+<ul>
+  <li><a href="/guides/track-changes-in-markdown"><strong>Track changes in Markdown without a terminal</strong></a> — the two ways to keep history for a plain <code>.md</code> file, a real before/after diff, and a checkpoint routine. Includes a sample folder you can download.</li>
+  <li><a href="/templates/markdown-spec-template"><strong>Markdown spec template</strong></a> — a one-page product spec in plain Markdown, plus a worked example with two revisions.</li>
 </ul>
 
 <h2>Elsewhere</h2>
